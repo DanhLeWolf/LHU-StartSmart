@@ -1,0 +1,1116 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHU StartSmart | Nhập môn ngành</title>
+
+<style>
+:root {
+  --navy: #17324d;
+  --navy2: #254b6b;
+  --orange: #e87932;
+  --orange-light: #fff0e5;
+  --cream: #f7f6f0;
+  --white: #ffffff;
+  --text: #263746;
+  --muted: #718096;
+  --line: #e5e9ed;
+  --green: #25845b;
+  --red: #c64b4b;
+  --shadow: 0 8px 30px rgba(23,50,77,.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #10283c30;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--orange);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #dce8f2;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-links a:hover { color: #ffad72; }
+
+.hero {
+  background: linear-gradient(120deg, #17324d, #254b6b);
+  color: white;
+  padding: 75px 0 65px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "AI";
+  position: absolute;
+  right: 5%;
+  top: 10px;
+  font-size: 220px;
+  font-weight: 900;
+  color: #ffffff09;
+  pointer-events: none;
+}
+
+.tag {
+  display: inline-block;
+  color: #ffad72;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 49px);
+  line-height: 1.2;
+  max-width: 700px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #d5e1eb;
+  max-width: 660px;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-orange {
+  background: var(--orange);
+  color: white;
+}
+
+.btn-white {
+  background: white;
+  color: var(--navy);
+}
+
+.btn:hover { opacity: .88; transform: translateY(-1px); }
+
+.student-strip {
+  background: white;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.student-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.student-item strong {
+  font-size: 13px;
+  color: var(--navy);
+}
+
+main { padding: 35px 0 65px; }
+
+section { scroll-margin-top: 90px; margin-bottom: 55px; }
+
+.section-label {
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.section-title {
+  font-size: clamp(23px, 3vw, 30px);
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 23px;
+  max-width: 760px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.card h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card p, .card li {
+  font-size: 13px;
+  color: #5e6d7a;
+}
+
+.card ul { padding-left: 19px; }
+
+.number {
+  color: var(--orange);
+  font-size: 27px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.highlight {
+  border-left: 4px solid var(--orange);
+  background: var(--orange-light);
+  padding: 15px 18px;
+  border-radius: 5px;
+  margin: 18px 0;
+  font-size: 13px;
+}
+
+.dark-card {
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.dark-card h3 { color: white; }
+.dark-card p { color: #d0deea; }
+
+.timeline {
+  position: relative;
+  margin: 20px 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 15px;
+  padding-bottom: 23px;
+  position: relative;
+}
+
+.timeline-time {
+  color: var(--orange);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.timeline-content {
+  border-left: 2px solid #e9a477;
+  padding-left: 20px;
+  padding-bottom: 7px;
+}
+
+.timeline-content h3 {
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.timeline-content p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.task-status {
+  background: #e9f5ef;
+  color: var(--green);
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 7px;
+}
+
+.progress-wrap {
+  margin: 18px 0;
+  background: #e9edf0;
+  border-radius: 20px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--orange);
+  height: 100%;
+  width: 0%;
+  transition: .3s;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.check-item input {
+  accent-color: var(--orange);
+  margin-top: 5px;
+  width: 16px;
+  height: 16px;
+}
+
+.prompt-part {
+  border: 1px solid var(--line);
+  padding: 13px 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+  background: #fafbfc;
+}
+
+.prompt-part strong {
+  display: block;
+  color: var(--orange);
+  font-size: 12px;
+}
+
+.prompt-part p {
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.prompt-box {
+  background: #172e45;
+  color: #e5edf5;
+  border-radius: 10px;
+  padding: 20px;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  margin-top: 15px;
+}
+
+.copy-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.copy-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #edf2f7;
+  color: var(--navy);
+}
+
+.badge-red { background: #fff0ed; color: var(--red); }
+.badge-green { background: #e9f5ef; color: var(--green); }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+  text-align: left;
+  padding: 13px;
+}
+
+td {
+  padding: 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+
+.email-box {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 20px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+}
+
+.email-meta {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.quote {
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 800;
+  border-left: 4px solid var(--orange);
+  padding-left: 17px;
+  margin: 20px 0;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 35px 0;
+  text-align: center;
+}
+
+footer p {
+  color: #bdcbd8;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.footer-name {
+  color: #ffad72;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+@media(max-width:750px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  .nav-links { gap: 12px; }
+  .student-grid { grid-template-columns: repeat(2,1fr); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .hero { padding: 55px 0; }
+  .hero::after { font-size: 140px; }
+  .timeline-item { grid-template-columns: 75px 1fr; }
+}
+
+@media print {
+  header { position: static; }
+  .copy-btn, .hero-buttons { display: none; }
+  body { background: white; }
+  .card { box-shadow: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <div class="logo-icon">✦</div>
+      <span>LHU STARTSMART</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#tongquan">Tổng quan</a>
+      <a href="#kehoach">Kế hoạch</a>
+      <a href="#prompt">Prompt AI</a>
+      <a href="#danhgia">Đánh giá AI</a>
+      <a href="#email">Email</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="tongquan">
+  <div class="container">
+    <div class="tag">ĐẠI HỌC LẠC HỒNG · NHẬP MÔN NGÀNH</div>
+    <h1>LHU StartSmart<br>Trợ lý AI dành cho tân sinh viên</h1>
+    <p>
+      Ý tưởng ứng dụng AI hỗ trợ sinh viên năm nhất thích nghi
+      với môi trường đại học, xây dựng phương pháp học tập,
+      quản lý thời gian và phát triển tư duy học tập chủ động.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#kehoach" class="btn btn-orange">Khám phá dự án →</a>
+      <a href="#prompt" class="btn btn-white">Xem Prompt AI</a>
+    </div>
+  </div>
+</div>
+
+<div class="student-strip">
+  <div class="container student-grid">
+    <div class="student-item">
+      <small>HỌ VÀ TÊN</small>
+      <strong>Lê Thành Danh</strong>
+    </div>
+    <div class="student-item">
+      <small>LỚP</small>
+      <strong>26CT113</strong>
+    </div>
+    <div class="student-item">
+      <small>MSSV</small>
+      <strong>126002276</strong>
+    </div>
+    <div class="student-item">
+      <small>HỌC PHẦN</small>
+      <strong>Nhập môn ngành</strong>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+<!-- TỔNG QUAN -->
+
+<section>
+  <div class="section-label">01 / PROJECT OVERVIEW</div>
+  <h2 class="section-title">Giới thiệu dự án</h2>
+  <p class="section-desc">
+    Xây dựng ý tưởng một trợ lý học tập thông minh dành cho
+    sinh viên năm nhất, kết hợp kỹ thuật Prompt Engineering
+    và phương pháp tự học đại học.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Vấn đề thực tiễn</h3>
+      <p>
+        Tân sinh viên thường gặp khó khăn khi chuyển từ phương
+        pháp học THPT sang đại học: chưa biết tự học, quản lý
+        thời gian, đọc tài liệu kỹ thuật và sử dụng AI đúng cách.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Giải pháp đề xuất</h3>
+      <p>
+        LHU StartSmart là ý tưởng trợ lý AI giúp sinh viên
+        lập kế hoạch học tập, giải thích kiến thức, tạo câu hỏi
+        ôn tập và hướng dẫn sử dụng các công cụ AI hiệu quả.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Đối tượng hướng đến</h3>
+      <p>
+        Sinh viên năm nhất, đặc biệt là sinh viên khối ngành
+        Công nghệ thông tin đang làm quen với môi trường đại học.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Giá trị mang lại</h3>
+      <p>
+        Tăng tính chủ động trong học tập, tiết kiệm thời gian,
+        hình thành tư duy phản biện và sử dụng AI có trách nhiệm.
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Định hướng sản phẩm:</strong>
+    Đây là bản thiết kế ý tưởng và mô phỏng quy trình hoạt động,
+    chưa phải ứng dụng AI có kết nối API hoặc cơ sở dữ liệu thực tế.
+  </div>
+</section>
+
+<!-- KẾ HOẠCH -->
+
+<section id="kehoach">
+  <div class="section-label">02 / PROJECT PLANNING</div>
+  <h2 class="section-title">Kế hoạch thực hiện trong 3 giờ</h2>
+  <p class="section-desc">
+    Tổng thời gian 180 phút. Do dự án chỉ có một thành viên,
+    toàn bộ nhiệm vụ được thực hiện bởi cá nhân Lê Thành Danh.
+  </p>
+
+  <div class="dark-card">
+    <h3>Tiến độ thực hiện dự kiến</h3>
+    <p>Hoàn thành 4 nhóm nhiệm vụ trong 180 phút.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+    <p id="progressText">0/6 công việc đã đánh dấu hoàn thành</p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-time">00–20 PHÚT</div>
+        <div class="timeline-content">
+          <h3>Bước 1. Phân tích yêu cầu</h3>
+          <p>
+            Đọc đề bài, xác định mục tiêu, đối tượng sử dụng
+            và lựa chọn ý tưởng LHU StartSmart.
+          </p>
+          <span class="task-status">20 PHÚT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">20–55 PHÚT</div>
+        <div class="timeline-content">
+          <h3>Bước 2. Xây dựng kế hoạch dự án</h3>
+          <p>
+            Xác định các chức năng, phạm vi sản phẩm,
+            công việc và thời gian hoàn thành.
+          </p>
+          <span class="task-status">35 PHÚT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">55–95 PHÚT</div>
+        <div class="timeline-content">
+          <h3>Bước 3. Thiết kế Prompt Engineering</h3>
+          <p>
+            Xây dựng prompt theo 5 thành phần, thử nghiệm
+            với AI và điều chỉnh câu lệnh.
+          </p>
+          <span class="task-status">40 PHÚT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">95–125 PHÚT</div>
+        <div class="timeline-content">
+          <h3>Bước 4. Kiểm tra và đánh giá AI</h3>
+          <p>
+            Đối chiếu câu trả lời AI, tìm lỗi, xác định
+            nguyên nhân và cải thiện prompt.
+          </p>
+          <span class="task-status">30 PHÚT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">125–155 PHÚT</div>
+        <div class="timeline-content">
+          <h3>Bước 5. Soạn email học thuật</h3>
+          <p>
+            Xác định vai trò cá nhân, chuẩn bị email báo cáo
+            tiến độ và phương án xử lý công việc.
+          </p>
+          <span class="task-status">30 PHÚT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">155–180 PHÚT</div>
+        <div class="timeline-content">
+          <h3>Bước 6. Hoàn thiện và kiểm tra sản phẩm</h3>
+          <p>
+            Kiểm tra nội dung, giao diện, lỗi hiển thị,
+            chuẩn bị mã nguồn để đăng tải lên GitHub.
+          </p>
+          <span class="task-status">25 PHÚT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Checklist theo dõi công việc cá nhân</h3>
+    <p style="margin-bottom:15px">
+      Đánh dấu khi đã hoàn thành từng nhiệm vụ.
+    </p>
+
+    <div class="checklist" id="checklist">
+      <label class="check-item"><input type="checkbox"> Phân tích yêu cầu và xác định ý tưởng dự án.</label>
+      <label class="check-item"><input type="checkbox"> Xây dựng kế hoạch và phạm vi chức năng.</label>
+      <label class="check-item"><input type="checkbox"> Viết và thử nghiệm prompt 5 thành phần.</label>
+      <label class="check-item"><input type="checkbox"> Kiểm tra, đánh giá và cải thiện kết quả AI.</label>
+      <label class="check-item"><input type="checkbox"> Hoàn thiện email học thuật.</label>
+      <label class="check-item"><input type="checkbox"> Kiểm tra và hoàn thiện sản phẩm.</label>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPT -->
+
+<section id="prompt">
+  <div class="section-label">03 / PROMPT ENGINEERING</div>
+  <h2 class="section-title">Thiết kế Prompt gồm 5 thành phần</h2>
+  <p class="section-desc">
+    Prompt được xây dựng để yêu cầu ChatGPT hoặc Gemini
+    thiết kế, phác thảo ứng dụng hỗ trợ tân sinh viên.
+  </p>
+
+  <div class="card">
+    <div class="prompt-part">
+      <strong>PHẦN 1 — VAI TRÒ (ROLE)</strong>
+      <p>
+        Bạn là chuyên gia thiết kế sản phẩm công nghệ giáo dục
+        (EdTech), có kinh nghiệm phát triển ứng dụng AI hỗ trợ
+        sinh viên đại học.
+      </p>
+    </div>
+
+    <div class="prompt-part">
+      <strong>PHẦN 2 — BỐI CẢNH (CONTEXT)</strong>
+      <p>
+        Đối tượng sử dụng là tân sinh viên Đại học Lạc Hồng,
+        đặc biệt là sinh viên năm nhất ngành Công nghệ thông tin.
+        Các bạn còn gặp khó khăn trong việc tự học, quản lý thời
+        gian, đọc tài liệu và tiếp cận kiến thức chuyên ngành.
+      </p>
+    </div>
+
+    <div class="prompt-part">
+      <strong>PHẦN 3 — NHIỆM VỤ (TASK)</strong>
+      <p>
+        Hãy thiết kế và phác thảo một ứng dụng có tên
+        LHU StartSmart nhằm hỗ trợ sinh viên:
+        lập kế hoạch học tập tuần, giải thích kiến thức khó,
+        tạo câu hỏi ôn tập và hướng dẫn sử dụng AI.
+      </p>
+    </div>
+
+    <div class="prompt-part">
+      <strong>PHẦN 4 — RÀNG BUỘC (CONSTRAINTS)</strong>
+      <p>
+        Giao diện dễ sử dụng, phù hợp với sinh viên năm nhất.
+        Sử dụng tiếng Việt, nội dung chính xác, không tự tạo
+        thông tin về trường. Không thay thế vai trò của giảng viên.
+        Phải phân biệt thông tin đã xác thực và nội dung đề xuất.
+      </p>
+    </div>
+
+    <div class="prompt-part">
+      <strong>PHẦN 5 — ĐỊNH DẠNG ĐẦU RA (OUTPUT)</strong>
+      <p>
+        Trình bày thành bản phác thảo gồm: tên ứng dụng,
+        mục tiêu, đối tượng, chức năng chính, quy trình sử dụng,
+        giao diện minh họa và ví dụ tình huống thực tế.
+      </p>
+    </div>
+
+    <div class="prompt-box" id="promptText">[VAI TRÒ]
+Bạn là chuyên gia thiết kế sản phẩm công nghệ giáo dục (EdTech), có kinh nghiệm phát triển ứng dụng AI hỗ trợ sinh viên đại học.
+
+[BỐI CẢNH]
+Đối tượng sử dụng là tân sinh viên Đại học Lạc Hồng, đặc biệt là sinh viên năm nhất ngành Công nghệ thông tin. Các bạn còn gặp khó khăn trong việc tự học, quản lý thời gian, đọc tài liệu và tiếp cận kiến thức chuyên ngành.
+
+[NHIỆM VỤ]
+Hãy thiết kế và phác thảo một ứng dụng có tên LHU StartSmart nhằm hỗ trợ sinh viên lập kế hoạch học tập tuần, giải thích kiến thức khó, tạo câu hỏi ôn tập và hướng dẫn sử dụng AI.
+
+[RÀNG BUỘC]
+Giao diện dễ sử dụng, phù hợp với sinh viên năm nhất. Sử dụng tiếng Việt, nội dung chính xác, không tự tạo thông tin về trường. Không thay thế vai trò của giảng viên. Phải phân biệt thông tin đã xác thực và nội dung đề xuất.
+
+[ĐỊNH DẠNG ĐẦU RA]
+Trình bày thành bản phác thảo gồm: tên ứng dụng, mục tiêu, đối tượng, chức năng chính, quy trình sử dụng, giao diện minh họa và ví dụ tình huống thực tế.</div>
+
+    <div class="copy-row">
+      <span class="badge badge-green">Prompt hoàn chỉnh · 5 thành phần</span>
+      <button class="copy-btn" onclick="copyText('promptText',this)">
+        Sao chép Prompt
+      </button>
+    </div>
+  </div>
+
+  <div class="quote">
+    Mục tiêu không phải là yêu cầu AI làm thay sinh viên,
+    mà là biến AI thành công cụ hỗ trợ tư duy và tự học.
+  </div>
+</section>
+
+<!-- ĐÁNH GIÁ AI -->
+
+<section id="danhgia">
+  <div class="section-label">04 / AI EVALUATION</div>
+  <h2 class="section-title">Nhận diện và cải thiện kết quả AI</h2>
+  <p class="section-desc">
+    Không phải mọi kết quả do AI tạo ra đều chính xác.
+    Cần kiểm tra, đối chiếu và điều chỉnh trước khi sử dụng.
+  </p>
+
+  <div class="highlight">
+    <strong>Lưu ý về tính trung thực:</strong>
+    Bảng dưới đây là các tình huống lỗi AI dự kiến có thể xuất hiện
+    khi thử nghiệm prompt, không phải nhật ký các lần chạy AI
+    đã được ghi nhận thực tế. Khi thử nghiệm, cần bổ sung câu trả
+    lời thực tế và kết quả đối chiếu tương ứng.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Vấn đề</th>
+          <th>Biểu hiện có thể gặp</th>
+          <th>Cách khắc phục</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-red">01 · Thiếu chính xác</span></td>
+          <td>AI đưa ra thông tin hoặc quy định của trường chưa được xác thực.</td>
+          <td>Yêu cầu nguồn tham khảo chính thức, kiểm tra lại với tài liệu của trường.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">02 · Quá chung chung</span></td>
+          <td>Kế hoạch học tập không phù hợp với sinh viên năm nhất.</td>
+          <td>Bổ sung ngành học, trình độ, thời gian và mục tiêu cụ thể.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">03 · Thiếu tính thực tế</span></td>
+          <td>Đề xuất nhiều chức năng nhưng không xét đến khả năng triển khai.</td>
+          <td>Giới hạn phạm vi, ưu tiên các chức năng cốt lõi.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">04 · Sai định dạng</span></td>
+          <td>AI trả lời dài, khó đọc, không theo cấu trúc yêu cầu.</td>
+          <td>Quy định rõ số mục, bảng biểu và định dạng đầu ra.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">05 · Thiếu bối cảnh</span></td>
+          <td>AI không hiểu người dùng là sinh viên mới vào đại học.</td>
+          <td>Bổ sung vai trò, đối tượng và bối cảnh cụ thể.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="color:var(--navy);margin:25px 0 12px">
+    Ví dụ cải thiện Prompt qua hai lần
+  </h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="badge badge-red">LẦN 1 · PROMPT CHƯA TỐT</span>
+      <h3 style="margin-top:12px">Câu lệnh ban đầu</h3>
+      <div class="prompt-box">Hãy tạo một ứng dụng AI giúp sinh viên học tốt hơn.</div>
+      <p style="margin-top:12px">
+        <strong>Hạn chế:</strong> Không có vai trò, bối cảnh,
+        chức năng cụ thể và tiêu chuẩn đầu ra.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-green">LẦN 2 · PROMPT CẢI TIẾN</span>
+      <h3 style="margin-top:12px">Câu lệnh hoàn thiện</h3>
+      <div class="prompt-box">Bạn là chuyên gia EdTech. Hãy thiết kế ứng dụng LHU StartSmart dành cho sinh viên năm nhất ngành CNTT. Ứng dụng cần có chức năng lập kế hoạch tuần, giải thích kiến thức và tạo câu hỏi ôn tập. Hãy đề xuất giải pháp khả thi, dùng tiếng Việt, trình bày bằng bảng và sơ đồ quy trình. Không tự tạo thông tin chưa được xác thực.</div>
+      <p style="margin-top:12px">
+        <strong>Cải thiện:</strong> Bổ sung đối tượng, chức năng,
+        bối cảnh và ràng buộc đầu ra.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Quy trình kiểm chứng câu trả lời AI</h3>
+    <div class="grid-3">
+      <div>
+        <div class="number">01</div>
+        <h3>Kiểm tra</h3>
+        <p>Đọc kỹ nội dung AI trả lời.</p>
+      </div>
+      <div>
+        <div class="number">02</div>
+        <h3>Đối chiếu</h3>
+        <p>So sánh với tài liệu học tập và nguồn đáng tin cậy.</p>
+      </div>
+      <div>
+        <div class="number">03</div>
+        <h3>Cải thiện</h3>
+        <p>Điều chỉnh prompt và yêu cầu AI giải thích lại.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL -->
+
+<section id="email">
+  <div class="section-label">05 / ACADEMIC COMMUNICATION</div>
+  <h2 class="section-title">Email học thuật chuyên nghiệp</h2>
+  <p class="section-desc">
+    Email được thiết kế theo hướng báo cáo công việc,
+    xác định vai trò cá nhân và trao đổi phương án phối hợp
+    khi có vấn đề về tiến độ.
+  </p>
+
+  <div class="card">
+    <div class="email-box">
+      <div class="email-meta">
+        Người nhận: [Email giảng viên]<br>
+        Tiêu đề: [Nhập môn ngành] Báo cáo kế hoạch và phân công công việc – LHU StartSmart
+      </div>
+
+Kính gửi Thầy/Cô [Tên giảng viên],
+
+Em là Lê Thành Danh, sinh viên lớp 26CT113,
+MSSV: 126002276.
+
+Em xin gửi Thầy/Cô kế hoạch thực hiện bài tập
+với chủ đề: "LHU StartSmart – Trợ lý AI dành cho tân sinh viên".
+
+1. MỤC TIÊU VÀ KẾ HOẠCH
+
+Dự án hướng đến việc thiết kế ý tưởng ứng dụng AI
+hỗ trợ tân sinh viên trong học tập, quản lý thời gian,
+giải thích kiến thức và ôn tập.
+
+Thời gian thực hiện dự kiến: 3 giờ (180 phút),
+bao gồm phân tích yêu cầu, xây dựng prompt,
+kiểm tra kết quả AI, soạn báo cáo và hoàn thiện sản phẩm.
+
+2. PHÂN CÔNG VAI TRÒ
+
+Do hiện tại em là thành viên duy nhất thực hiện dự án,
+em đảm nhận toàn bộ các công việc:
+
+- Trưởng nhóm kiêm quản lý tiến độ.
+- Phân tích yêu cầu và xây dựng ý tưởng.
+- Thiết kế, thử nghiệm và cải thiện prompt.
+- Kiểm tra tính chính xác của kết quả AI.
+- Thiết kế giao diện và hoàn thiện mã nguồn.
+- Tổng hợp nội dung, chuẩn bị báo cáo và nộp bài.
+
+3. PHƯƠNG ÁN XỬ LÝ VẤN ĐỀ TIẾN ĐỘ
+
+Vì dự án hiện chỉ có một thành viên nên không phát sinh
+vấn đề thành viên khác không thực hiện nhiệm vụ.
+
+Nếu có sự cố cá nhân hoặc công việc bị chậm tiến độ,
+em sẽ ưu tiên hoàn thành các nội dung quan trọng,
+điều chỉnh thời gian hợp lý và chủ động thông báo
+với Thầy/Cô nếu có nguy cơ ảnh hưởng đến thời hạn nộp.
+
+Nếu dự án được mở rộng thành nhóm nhiều thành viên,
+em đề xuất phân công nhiệm vụ rõ ràng, thống nhất
+thời hạn, cập nhật tiến độ định kỳ và trao đổi trực tiếp
+khi có thành viên chưa hoàn thành công việc.
+
+Em kính mong Thầy/Cô xem xét kế hoạch và góp ý
+để em có thể hoàn thiện sản phẩm đúng yêu cầu.
+
+Em xin chân thành cảm ơn!
+
+Trân trọng,
+
+Lê Thành Danh
+Lớp: 26CT113
+MSSV: 126002276
+Học phần: Nhập môn ngành
+    </div>
+
+    <div class="copy-row">
+      <span class="badge badge-green">Email mẫu · Có thể chỉnh sửa</span>
+      <button class="copy-btn" onclick="copyEmail(this)">
+        Sao chép email
+      </button>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Nguyên tắc làm việc cá nhân:</strong>
+    Trung thực về số lượng thành viên, không tạo tên thành viên
+    giả và không báo cáo công việc chưa thực hiện là đã hoàn thành.
+  </div>
+</section>
+
+<!-- KẾT LUẬN -->
+
+<section>
+  <div class="section-label">06 / CONCLUSION</div>
+  <h2 class="section-title">Kết quả hướng đến</h2>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Quản lý học tập</h3>
+      <p>Biết cách lập kế hoạch và tổ chức công việc theo thời gian.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Làm chủ AI</h3>
+      <p>Biết thiết kế prompt có cấu trúc và kiểm chứng kết quả AI.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Giao tiếp chuyên nghiệp</h3>
+      <p>Biết soạn email học thuật và xử lý vấn đề tiến độ công việc.</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    "Học tập chủ động hôm nay – Làm chủ công nghệ ngày mai."
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-name">LHU STARTSMART</div>
+    <p>ĐẠI HỌC LẠC HỒNG · HỌC PHẦN NHẬP MÔN NGÀNH</p>
+    <p>Thiết kế và thực hiện bởi Lê Thành Danh</p>
+    <p>© 2026 · Bài tập học phần</p>
+  </div>
+</footer>
+
+<script>
+const checks = document.querySelectorAll(
+  '#checklist input[type="checkbox"]'
+);
+
+function updateProgress() {
+  const done = [...checks].filter(c => c.checked).length;
+  const total = checks.length;
+
+  document.getElementById('progress').style.width =
+    (done / total * 100) + '%';
+
+  document.getElementById('progressText').textContent =
+    done + '/' + total + ' công việc đã đánh dấu hoàn thành';
+}
+
+checks.forEach(c => c.addEventListener('change', updateProgress));
+
+async function copyText(id, btn) {
+  const text = document.getElementById(id).innerText;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = 'Đã sao chép ✓';
+    setTimeout(() => btn.textContent = 'Sao chép Prompt', 1800);
+  } catch (e) {
+    alert('Không thể sao chép tự động. Hãy chọn và sao chép nội dung.');
+  }
+}
+
+async function copyEmail(btn) {
+  const box = document.querySelector('.email-box');
+  const text = box.innerText;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = 'Đã sao chép ✓';
+    setTimeout(() => btn.textContent = 'Sao chép email', 1800);
+  } catch (e) {
+    alert('Hãy chọn nội dung email để sao chép.');
+  }
+}
+</script>
+
+</body>
+</html>
